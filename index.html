@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LIGHTCHAT — Lightweight Realtime Messaging PWA</title>
+  <title>CANGKRUK — Realtime Messaging </title>
   <meta name="theme-color" content="#064C4B" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./css/style.css" />
@@ -13,7 +13,8 @@
   <div id="authScreen" class="auth-wrapper">
     <div class="auth-card">
       <div class="auth-brand">
-        <h2>LIGHTCHAT</h2>
+        <div class="brand-mark">CANG</div>
+        <h2>CANGKRUK</h2>
       </div>
       <div class="auth-tabs">
         <button id="tabLogin" class="active" type="button">Masuk</button>
@@ -57,63 +58,85 @@
 
   <!-- Main App Shell -->
   <div id="appScreen" class="app-shell hidden">
-    <!-- 1. Sidebar Navigasi -->
+    <!-- 1. Left Deep Teal Navigation Rail -->
     <nav class="nav-rail" aria-label="Navigasi Utama">
-      <button class="nav-btn active" title="Pesan">💬</button>
+      <div class="rail-logo">CANG</div>
+      <button class="nav-btn active" title="Conversations">💬</button>
       <button id="btnBroadcastNav" class="nav-btn hidden" title="Broadcast Superadmin">📢</button>
       <div class="nav-spacer"></div>
       <button id="btnLogout" class="nav-btn" title="Keluar">🚪</button>
     </nav>
 
-    <!-- 2. Daftar Percakapan -->
-    <aside id="convPanel" class="conv-panel">
-      <div class="panel-header">
-        <div>
-          <div id="meName" style="font-weight:700;font-size:14px;">Pengguna</div>
-          <div id="meRole" style="font-size:11px;color:#5C7472;">USER</div>
+    <!-- 2. Workspace -->
+    <div class="workspace">
+      <!-- Top Header Bar -->
+      <header class="topbar">
+        <div class="topbar-title">Conversations</div>
+        <div class="topbar-search">
+          <input id="searchConv" type="search" placeholder="Cari percakapan, grup, atau pesan..." />
         </div>
-        <button id="btnNewChat" class="btn btn-primary btn-sm">+ Baru</button>
-      </div>
-      <div class="search-box">
-        <input id="searchConv" type="search" placeholder="Cari percakapan atau pesan..." />
-      </div>
-      <div id="convList" class="conv-list"></div>
-    </aside>
-
-    <!-- 3. Ruang Percakapan Utama -->
-    <main id="chatStage" class="chat-stage mobile-hidden">
-      <header class="chat-header">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <button id="btnBackMobile" class="btn btn-ghost btn-sm">←</button>
+        <div class="topbar-user">
           <div>
-            <div id="chatTitle" style="font-weight:700;font-size:15px;">Pilih Percakapan</div>
-            <div id="chatSubtitle" style="font-size:12px;color:#5C7472;">—</div>
+            <div id="meName" style="font-weight:700;font-size:13px;">Pengguna</div>
+            <div id="meRole" style="font-size:11px;color:#687E7C;">USER</div>
           </div>
+          <div id="meAvatar" class="avatar" style="width:34px;height:34px;font-size:12px;">US</div>
         </div>
-        <button id="btnToggleInfo" class="btn btn-ghost btn-sm">ℹ Info & Media</button>
       </header>
 
-      <div id="replyBanner" class="reply-banner hidden">
-        <span id="replyText">Membalas pesan...</span>
-        <button id="cancelReply" class="btn-sm btn-ghost">✕</button>
+      <!-- 3-Column Content Area -->
+      <div class="columns-grid">
+        <!-- Column 1: Conversation List -->
+        <aside id="convPanel" class="conv-panel">
+          <div class="conv-cta-row">
+            <button id="btnNewChat" class="btn-send-new" type="button">✈ Send Message / Grup</button>
+          </div>
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all" type="button">Semua</button>
+            <button class="filter-tab" data-filter="private" type="button">Private</button>
+            <button class="filter-tab" data-filter="group" type="button">Grup</button>
+          </div>
+          <div id="convList" class="conv-list"></div>
+        </aside>
+
+        <!-- Column 2: Main Chat Stage -->
+        <main id="chatStage" class="chat-stage mobile-hidden">
+          <header class="chat-header">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button id="btnBackMobile" class="btn btn-ghost btn-sm" type="button">←</button>
+              <div>
+                <div id="chatTitle" style="font-weight:700;font-size:14.5px;">Pilih Percakapan</div>
+                <div id="chatSubtitle" style="font-size:11.5px;color:#687E7C;">—</div>
+              </div>
+            </div>
+            <button id="btnToggleInfo" class="btn btn-ghost btn-sm" type="button">ℹ Detail & Grup</button>
+          </header>
+
+          <div id="replyBanner" class="reply-banner hidden">
+            <span id="replyText">Membalas pesan...</span>
+            <button id="cancelReply" class="btn-xs btn-ghost" type="button">✕</button>
+          </div>
+
+          <div id="chatMessages" class="chat-messages"></div>
+
+          <div class="composer-wrap">
+            <form id="composerForm" class="composer">
+              <input id="fileInput" type="file" accept="image/*,video/*" class="hidden" />
+              <button id="btnAttach" type="button" class="btn btn-ghost btn-xs" title="Lampirkan Gambar/Video">📎</button>
+              <input id="msgInput" type="text" placeholder="Type your message here..." autocomplete="off" />
+              <button class="btn-circle-send" type="submit" title="Kirim">➤</button>
+            </form>
+          </div>
+        </main>
+
+        <!-- Column 3: Info, Group Members & Media Panel -->
+        <aside id="infoPanel" class="info-panel closed-drawer">
+          <div id="infoContent">
+            <p style="font-size:12.5px;color:#687E7C;">Pilih percakapan atau grup untuk melihat profil, anggota, dan pengaturan admin grup.</p>
+          </div>
+        </aside>
       </div>
-
-      <div id="chatMessages" class="chat-messages"></div>
-
-      <form id="composerForm" class="composer">
-        <input id="fileInput" type="file" accept="image/*,video/*" class="hidden" />
-        <button id="btnAttach" type="button" class="btn btn-ghost btn-sm" title="Kirim Gambar/Video">📎</button>
-        <input id="msgInput" type="text" placeholder="Tulis pesan..." autocomplete="off" />
-        <button class="btn btn-primary" type="submit">Kirim</button>
-      </form>
-    </main>
-
-    <!-- 4. Panel Informasi Kontak & Galeri Media -->
-    <aside id="infoPanel" class="info-panel closed-drawer">
-      <div id="infoContent">
-        <p style="font-size:13px;color:#5C7472;">Pilih percakapan untuk melihat detail dan galeri media.</p>
-      </div>
-    </aside>
+    </div>
   </div>
 
   <!-- Modal -->

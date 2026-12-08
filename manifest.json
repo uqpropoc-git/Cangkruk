@@ -1,7 +1,7 @@
 {
-  "name": "LIGHTCHAT",
-  "short_name": "LIGHTCHAT",
-  "description": "Lightweight Realtime Messaging PWA",
+  "name": "CANGKRUK",
+  "short_name": "CANGKRUK",
+  "description": "Csangkruk Realtime Messaging",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

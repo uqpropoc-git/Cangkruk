@@ -1,0 +1,23 @@
+{
+  "name": "LIGHTCHAT",
+  "short_name": "LIGHTCHAT",
+  "description": "Lightweight Realtime Messaging PWA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7FAF9",
+  "theme_color": "#064C4B",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192/064C4B/FFFFFF?text=LC",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://via.placeholder.com/512/16B8B0/FFFFFF?text=LC",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

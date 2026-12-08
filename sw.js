@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lightchat-shell-v1.0.0';
+const CACHE_NAME = 'cangkruk-shell-v1.0.0';
 const APP_SHELL = [
   './',
   './index.html',
